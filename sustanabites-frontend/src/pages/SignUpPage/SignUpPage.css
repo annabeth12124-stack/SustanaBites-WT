@@ -1,0 +1,108 @@
+.signup-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.signup-container {
+  display: flex;
+  width: 100%;
+  flex: 1;
+}
+
+/* Left Image */
+.signup-left {
+  width: 50%;
+}
+
+.signup-left img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Right Section */
+.signup-right {
+  width: 50%;
+  background-color: #028A0F;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: white;
+}
+
+/* Title */
+.signup-title {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+/* Form */
+.signup-form {
+  width: 75%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Input Fields */
+.signup-form input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 30px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+}
+
+/* Button */
+.signup-btn {
+  width: 100%;
+  padding: 14px;
+  background-color: #1A46A0;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.signup-btn:hover {
+  opacity: 0.9;
+}
+
+.signup-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Footer Text */
+.signup-footer-text {
+  margin-top: 20px;
+  font-size: 15px;
+  color: white;
+}
+
+.signup-link {
+  font-weight: 700;
+  text-decoration: underline;
+  color: white;
+  cursor: pointer;
+}
+
+/* Error Message */
+.error-message {
+  background-color: #f44336;
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  text-align: center;
+  width: 75%;
+}

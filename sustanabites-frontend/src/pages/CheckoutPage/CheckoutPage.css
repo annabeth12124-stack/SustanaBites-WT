@@ -1,0 +1,438 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.checkout-page {
+  min-height: 100vh;
+  background-color: #4CAF50;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header - Reused from other pages */
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: #2E5C9A;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.header-left {
+  display: flex;
+  gap: 20px;
+}
+
+.header-btn {
+  padding: 8px 20px;
+  background: transparent;
+  border: none;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.header-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+.header-logo {
+  height: 50px;
+  width: 50px;
+  object-fit: contain;
+  background-color: white;
+  border-radius: 50%;
+  padding: 5px;
+}
+
+/* Main Container */
+.checkout-container {
+  flex: 1;
+  padding: 20px;
+}
+
+/* Restaurant Banner */
+.restaurant-banner {
+  background: linear-gradient(135deg, #C85A3C 0%, #C85A3C 100%);
+  border-radius: 10px;
+  padding: 30px;
+  margin-bottom: 20px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.restaurant-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.logo-icon {
+  width: 80px;
+  height: 80px;
+}
+
+.restaurant-name {
+  color: white;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+/* Checkout Content */
+.checkout-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* Left Section */
+.left-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Selected Deal Card */
+.selected-deal-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 15px;
+}
+
+.selected-deal-image {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.selected-deal-info {
+  padding: 20px;
+}
+
+.selected-deal-info h2 {
+  font-size: 24px;
+  font-weight: bold;
+  color: #2C2C2C;
+  margin-bottom: 15px;
+}
+
+.selected-deal-price {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.price-current {
+  font-size: 28px;
+  font-weight: bold;
+  color: #4CAF50;
+}
+
+.price-original {
+  font-size: 18px;
+  color: #999;
+  text-decoration: line-through;
+}
+
+.price-discount {
+  background: #4CAF50;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Restaurant Info Card */
+.restaurant-info-card {
+  background-color: #2E5C9A;
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.info-item {
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.info-item:last-child {
+  margin-bottom: 0;
+}
+
+/* User Details Card */
+.user-details-card {
+  background-color: #4CAF50;
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.user-details-card h3 {
+  margin-bottom: 15px;
+  font-size: 18px;
+  border-bottom: 2px solid white;
+  padding-bottom: 10px;
+}
+
+/* Ratings Card */
+.ratings-card {
+  background-color: #2C2C2C;
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  width: 100%;
+}
+
+.rating-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #444;
+}
+
+.rating-score {
+  font-size: 36px;
+  font-weight: bold;
+  color: white;
+}
+
+.rating-stars {
+  color: #FFD700;
+  font-size: 20px;
+}
+
+.rating-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rating-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #444;
+  color: #ccc;
+}
+
+.rating-row:last-child {
+  border-bottom: none;
+}
+
+.rating-row span:first-child {
+  color: #ccc;
+}
+
+.rating-value {
+  font-weight: bold;
+  color: white;
+}
+
+/* Food Images */
+.food-images {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.food-img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive Design */
+.right-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.order-form {
+  background-color: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-input {
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  background-color: #f8f8f8;
+  transition: border 0.3s ease;
+  width: 100%;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #2E5C9A;
+  background-color: white;
+}
+
+.form-input::placeholder {
+  color: #999;
+}
+
+/* Style select dropdown */
+select.form-input {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 35px;
+}
+
+.pay-now-btn {
+  padding: 15px 30px;
+  background-color: #2E5C9A;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-top: 10px;
+}
+
+.pay-now-btn:hover {
+  background-color: #254A7F;
+}
+
+.pay-now-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Error Message */
+.error-message {
+  background-color: #f44336;
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .checkout-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-header {
+    padding: 12px 20px;
+  }
+
+  .header-btn {
+    padding: 6px 15px;
+    font-size: 14px;
+  }
+
+  .header-logo {
+    height: 40px;
+    width: 40px;
+  }
+
+  .checkout-container {
+    padding: 15px;
+  }
+
+  .restaurant-banner {
+    padding: 20px;
+  }
+
+  .restaurant-name {
+    font-size: 24px;
+  }
+
+  .logo-icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .food-images {
+    grid-template-columns: 1fr;
+  }
+
+  .food-img {
+    height: 150px;
+  }
+}
+
+@media (max-width: 600px) {
+  .header-left {
+    gap: 10px;
+  }
+
+  .header-btn {
+    padding: 5px 12px;
+    font-size: 12px;
+  }
+
+  .restaurant-banner {
+    padding: 15px;
+  }
+
+  .restaurant-name {
+    font-size: 20px;
+  }
+
+  .order-form {
+    padding: 20px;
+  }
+
+  .rating-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
