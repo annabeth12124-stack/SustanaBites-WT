@@ -1,30 +1,44 @@
-﻿# SustanaBites - Project Documentation
+# SustanaBites - Full Stack Food Rescue Platform
 
-SustanaBites is a full-stack food rescue platform where users can browse discounted surplus meals, place pickup orders, and reduce food waste.
+SustanaBites is a full-stack web application designed to reduce food waste by allowing users to discover and purchase discounted surplus meals from nearby restaurants.
 
-This repository contains:
+---
 
-- `sustanabites-frontend`: React web app
-- `sustanabites-backend`: Node.js + Express + MongoDB API
+## Overview
+
+The platform enables users to:
+
+* Browse available food deals based on location
+* Place pickup orders
+* Reduce food waste while saving money
+
+The project is divided into:
+
+* Frontend: React-based web application
+* Backend: Node.js REST API with MongoDB
+
+---
 
 ## Tech Stack
 
-Frontend:
+### Frontend
 
-- React 19
-- React Router DOM
-- Create React App tooling
+* React (with Create React App)
+* React Router DOM
 
-Backend:
+### Backend
 
-- Node.js + Express
-- MongoDB + Mongoose
-- JWT authentication
-- bcrypt password hashing
+* Node.js
+* Express.js
+* MongoDB with Mongoose
+* JWT Authentication
+* bcrypt (password hashing)
+
+---
 
 ## Project Structure
 
-```text
+```
 sustanabites-backend/
   controllers/
   models/
@@ -42,34 +56,40 @@ sustanabites-frontend/
   App.js
 ```
 
+---
+
 ## Features
 
-- User signup and login
-- Browse food deals by location
-- Deal selection and checkout flow
-- Order creation and confirmation page
-- Basic order history API (by user ID)
+* User authentication (signup/login)
+* Browse food deals by location
+* Deal selection and checkout flow
+* Order creation and confirmation
+* Basic order history retrieval
+
+---
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js 18+
-- MongoDB local instance or MongoDB Atlas URI
+* Node.js (v18 or higher)
+* MongoDB (local instance or MongoDB Atlas)
 
-### 1. Backend Setup
+---
+
+### Backend Setup
 
 ```bash
 cd sustanabites-backend
 npm install
 ```
 
-Create a `.env` file in `sustanabites-backend`:
+Create a `.env` file:
 
-```env
+```
 PORT=5000
-MONGODB_URI=mongodb://localhost:27017/sustainabite
-JWT_SECRET=your_super_secret_key
+MONGODB_URI=mongodb://localhost:27017/sustanabites
+JWT_SECRET=your_secret_key
 ```
 
 Run backend:
@@ -78,13 +98,15 @@ Run backend:
 npm run dev
 ```
 
-Backend base URL:
+Backend runs at:
 
-```text
+```
 http://localhost:5000
 ```
 
-### 2. Frontend Setup
+---
+
+### Frontend Setup
 
 ```bash
 cd sustanabites-frontend
@@ -92,17 +114,19 @@ npm install
 npm start
 ```
 
-Frontend app URL:
+Frontend runs at:
 
-```text
+```
 http://localhost:3000
 ```
 
-Note: Frontend API base is currently hardcoded in `src/services/api.js` as `http://localhost:5000/api`.
+Note: API base URL is currently defined in `src/services/api.js`.
+
+---
 
 ## Database Seeding
 
-Two seed scripts exist in backend:
+Run seed scripts:
 
 ```bash
 cd sustanabites-backend
@@ -110,60 +134,47 @@ node seedDeals.js
 ```
 
 ```bash
-cd sustanabites-backend
 node sampleData.js
 ```
 
-Important:
+Note:
 
-- `seedDeals.js` inserts deals that match current frontend fields (`title`, `restaurant`, `location`, `address`, `price`, `originalPrice`, `image`).
-- `sampleData.js` uses a different shape (`name`, `discountedPrice`, `quantity`, etc.) and may not align with the active `FoodDeal` schema.
+* `seedDeals.js` matches current frontend schema
+* `sampleData.js` uses a different structure and may require adjustments
+
+---
 
 ## API Endpoints
 
-Base path: `http://localhost:5000/api`
+Base URL:
 
-Authentication:
-
-- `POST /auth/signup`
-- `POST /auth/login`
-
-Food Deals:
-
-- `GET /food-deals`
-- `GET /food-deals?location=Koramangala`
-- `GET /food-deals/:id`
-- `POST /food-deals`
-
-Orders:
-
-- `POST /orders`
-- `GET /orders/user/:userId`
-- `GET /orders/:id`
-
-## Request/Response Notes
-
-### Signup Request Body
-
-```json
-{
-  "name": "Asha",
-  "email": "asha@example.com",
-  "phone": "9876543210",
-  "password": "secret123"
-}
+```
+http://localhost:5000/api
 ```
 
-### Login Request Body
+### Authentication
 
-```json
-{
-  "email": "asha@example.com",
-  "password": "secret123"
-}
-```
+* POST `/auth/signup`
+* POST `/auth/login`
 
-### Create Order Request Body
+### Food Deals
+
+* GET `/food-deals`
+* GET `/food-deals?location=<location>`
+* GET `/food-deals/:id`
+* POST `/food-deals`
+
+### Orders
+
+* POST `/orders`
+* GET `/orders/user/:userId`
+* GET `/orders/:id`
+
+---
+
+## Sample Request
+
+### Create Order
 
 ```json
 {
@@ -178,45 +189,61 @@ Orders:
 }
 ```
 
-## Current User Flow
+---
 
-1. Sign up or log in
-2. Go to Browse page and select location/deal
-3. Click a deal to open Checkout
-4. Fill order details and place order
-5. View confirmation in Thank You page and print bill
+## User Flow
+
+1. User signs up or logs in
+2. Browses deals based on location
+3. Selects a deal
+4. Completes checkout
+5. Receives confirmation
+
+---
 
 ## Known Limitations
 
-- No backend route protection middleware yet (JWT is generated but not enforced on API routes).
-- Frontend stores auth token/user in localStorage only.
-- Google geolocation reverse lookup in Browse page contains placeholder API key (`YOUR_GOOGLE_API_KEY`).
-- Several debug logs are still present in frontend and backend controllers.
+* Authentication middleware not yet enforced on all routes
+* API base URL is hardcoded in frontend
+* Geolocation API key is a placeholder
+* Debug logs present in some modules
+
+---
 
 ## Scripts
 
-Backend (`sustanabites-backend/package.json`):
+### Backend
 
-- `npm run dev` - start with nodemon
-- `npm start` - start with node
+* `npm run dev` – run with nodemon
+* `npm start` – run production server
 
-Frontend (`sustanabites-frontend/package.json`):
+### Frontend
 
-- `npm start` - run development server
-- `npm run build` - build production bundle
-- `npm test` - run tests
+* `npm start` – start development server
+* `npm run build` – build production bundle
+* `npm test` – run tests
 
-## Quick Troubleshooting
+---
 
-- If frontend cannot fetch deals, confirm backend is running at `http://localhost:5000`.
-- If MongoDB connection fails, verify `MONGODB_URI` in backend `.env`.
-- If login/signup fails with token errors, confirm `JWT_SECRET` is set.
-- If no deals appear, seed data using `node seedDeals.js`.
+## Troubleshooting
+
+* Ensure backend is running before frontend
+* Verify MongoDB connection string
+* Ensure JWT secret is configured
+* Run seed scripts if no data appears
+
+---
 
 ## Future Improvements
 
-- Add auth middleware and protected routes
-- Replace hardcoded API base with environment variables
-- Add validation for request payloads
-- Add unit and integration tests
-- Normalize seed scripts and schema compatibility
+* Implement protected routes using JWT middleware
+* Move API configuration to environment variables
+* Add validation and error handling
+* Introduce testing (unit + integration)
+* Improve data consistency across seed scripts
+
+---
+
+## Contributors
+
+* Sakshi Ghodke
